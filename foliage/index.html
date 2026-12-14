@@ -506,6 +506,20 @@ MF_IF_Interaction ▸ WorldPositionOffset ─────┘</code></pre>
   <li>It costs nothing extra: same list entries, same shader work.</li>
 </ul>
 
+<h3>Multiplayer</h3>
+<p>The bending is cosmetic and runs on each client. The plugin replicates nothing.</p>
+<ul>
+  <li><strong>Characters and NPCs:</strong> nothing to do. Every client has the replicated pawns with their interactors,
+    so everyone sees everyone's trails. On each machine, its own local player gets the priority.</li>
+  <li><strong>Impacts:</strong> <em>Impulse</em> only bends plants on the machine that calls it. Call it from an event
+    that runs on every client: a Multicast event, or wherever your game already plays the explosion's effects for
+    everyone.</li>
+  <li><strong>Dedicated servers:</strong> interactors do nothing there (no manager, no tick).</li>
+</ul>
+<div class="callout warn"><p><strong>Testing in the editor.</strong> With more than one player, turn off
+  <em>Run Under One Process</em> (Play → Advanced Settings). In a single process the players share the interaction
+  texture and their contacts mix. Packaged games are not affected.</p></div>
+
 <h3>Quality and capacity</h3>
 <p>The list holds <strong>96 entries</strong>, and each interactor uses <em>1 + Trail Length</em> of them (player 17,
   NPC 9, impact 3). A <strong>paused</strong> interactor whose trail has recovered uses none: hidden or sheathed weapons cost
