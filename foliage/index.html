@@ -232,6 +232,9 @@ What matters is how the geometry is split, not how it looks:</p>
     </figcaption>
   </figure>
 </div>
+<div class="callout"><p><strong>Plants hanging on a wall</strong> (fronds falling from a pot or a ledge): preset
+  <strong>Fern</strong>, mesh origin at the top where the fronds start, and <strong>Wall Lock</strong> on
+  (<a href="#settings">section 4</a>) so they never bend into the wall.</p></div>
 
 <!-- 4 -->
 <h2 id="settings"><span class="num">4</span>Settings reference</h2>
@@ -272,11 +275,18 @@ What matters is how the geometry is split, not how it looks:</p>
   <tbody>
     <tr><td>Create Material Instance</td><td>Creates or updates <code>MI_&lt;Mesh&gt;</code> from the chosen parent (default
       <code>M_IF_GrassBlade</code>; any material that uses <code>MF_IF_Interaction</code> works). Sets the instance's
-      Hierarchical, GroundClamp and Floating switches and its ParentData texture.</td></tr>
+      Hierarchical, GroundClamp, WallLock and Floating switches and its ParentData texture.</td></tr>
     <tr><td>Use Mesh Materials</td><td>Keeps the material instances already on the mesh and sets the switches and ParentData on them (this overrides Create Material Instance). A slot with a plain material, not an instance, gets an instance of it (<code>MI_&lt;Mesh&gt;</code>, or <code>MI_&lt;Mesh&gt;_&lt;slot&gt;</code> for further slots) put on that slot. Their parent must use <code>MF_IF_Interaction</code> (see <a href="#material">section 6</a>). If an instance is set differently from what this bake needs (another preset, another mesh's ParentData), the bake shows the changes and asks before changing it, since every mesh using it gets the new values. With Hierarchy, the ParentData texture belongs to this mesh, so don't share that instance with other hierarchical meshes.</td></tr>
     <tr><td>Assign Material Instance</td><td>Puts the instance on every material slot of the baked mesh.</td></tr>
     <tr><td>Ground Clamp</td><td>Elements never bend below horizontal (relative to their root). Pressed leaves sweep
       sideways along the ground instead.</td></tr>
+    <tr><td>Wall Lock</td><td>For plants hanging on a wall: elements bend sideways along the wall or away from it, never
+      into it.</td></tr>
+    <tr><td>Wall Away Direction</td><td>The mesh's <strong>local</strong> axis that points from the wall toward the open side
+      (where characters walk). Wall behind the mesh's +Y: <code>(0, -1, 0)</code>; behind -Y: <code>(0, 1, 0)</code>;
+      behind +X: <code>(-1, 0, 0)</code>; behind -X: <code>(1, 0, 0)</code>. To see a mesh's axes, select a placed copy
+      and switch the gizmo to <span class="ui">Local</span> (<kbd>Ctrl</kbd> + <kbd>`</kbd>). Rotating the actor needs no
+      change.</td></tr>
   </tbody>
 </table></div>
 
@@ -370,7 +380,8 @@ MF_IF_Interaction ▸ WorldPositionOffset ─────┘</code></pre>
     <tr><td>RecoveryTime</td><td>How long plants take to stand back up.</td></tr>
     <tr><td>Jiggle</td><td>Springy overshoot while recovering.</td></tr>
     <tr><td>RootBend</td><td>Extra rigid hinge at the root, on top of the curved bend.</td></tr>
-    <tr><td>Hierarchical · GroundClamp · Floating</td><td>Switches for the matching modes. The bake sets them.</td></tr>
+    <tr><td>Hierarchical · GroundClamp · WallLock · Floating</td><td>Switches for the matching modes. The bake sets them.</td></tr>
+    <tr><td>WallAwayDirection</td><td>Wall Lock's direction, in the mesh's local axes (see <a href="#settings">section 4</a>). The bake sets it.</td></tr>
     <tr><td>ParentData</td><td>Texture of the branches, for hierarchical meshes. The bake sets it.</td></tr>
   </tbody>
 </table></div>
@@ -557,6 +568,9 @@ MF_IF_Interaction ▸ WorldPositionOffset ─────┘</code></pre>
       <strong>Ground Clamp</strong> for leaves lying flat. A push along a leaf's own direction can only bend it down.</td></tr>
     <tr><td>Fern fronds lift when pushed from the centre</td><td>Turn on <strong>Swing</strong>.</td></tr>
     <tr><td>Leaves sink into the ground</td><td>Turn on <strong>Ground Clamp</strong>.</td></tr>
+    <tr><td>Hanging plants bend into the wall</td><td>Turn on <strong>Wall Lock</strong> and set <strong>Wall Away
+      Direction</strong> (<a href="#settings">section 4</a>). If they still enter the wall, the direction is reversed:
+      flip its sign.</td></tr>
     <tr><td>Leaves detach from or ignore their branch</td><td>Hierarchy is off, or the wrong elements were picked as branches:
       try another <strong>Branch Rule</strong> (the bake message says how many branches it found; for a stem with leaves
       on top it should be 1: use Grounded). Check that the instance has Hierarchical on and ParentData set.</td></tr>
