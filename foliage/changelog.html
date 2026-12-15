@@ -113,15 +113,18 @@
   your project, MAJOR = changes that need action in your project (always explained under “Upgrade notes”).</p>
 </header>
 
-<h2 id="v1-0-0"><span class="num">1.0.0</span>2026-12-14</h2>
+<h2 id="v1-0-0"><span class="num">1.0.0</span>2026-12-15</h2>
 <p>Initial release (Unreal Engine 5.8, Windows).</p>
 <h3>Added</h3>
 <ul class="plain">
   <li>Per-element bending: each blade, leaf or branch bends independently around its own root.</li>
-  <li>Editor tool that prepares existing static meshes (Prepare for Interactive Foliage), with 7 presets and a custom mode.</li>
+  <li>Editor tool that prepares existing static meshes (Prepare for Interactive Foliage), with 8 presets and a custom mode.</li>
   <li>Leaves follow their branch (one hierarchy level) for bushes and big-leaf plants.</li>
   <li>Ground clamp for leaves lying flat, swing mode for ferns, floating mode for water lilies and pads.</li>
   <li>Wall lock for plants hanging on a wall: they bend along it or away from it, never into it.</li>
+  <li>Ivy preset: strands hanging on a wall bend from the wall, their leaves follow them.</li>
+  <li>Response time: long, heavy plants build their bend up with some inertia instead of following instantly.</li>
+  <li>Reach height: characters only bend plant parts within their body height (no ivy moving above the head).</li>
   <li>Interactor component for players, NPCs, physics objects and weapons, with trails that recover over time.</li>
   <li>Weapon tracking: follow a blade or a hand with any component.</li>
   <li>Impulses for impacts and explosions, with an optional shock wave.</li>

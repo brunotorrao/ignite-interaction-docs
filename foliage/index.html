@@ -225,6 +225,14 @@ What matters is how the geometry is split, not how it looks:</p>
     </figcaption>
   </figure>
   <figure class="preset custom">
+    <div class="ph">Ivy on a wall</div>
+    <figcaption>
+      <h4>Ivy</h4>
+      <p>Strands hanging on a wall, with leaves along them.</p>
+      <dl><dt>Root</dt><dd>Wall</dd><dt>Bend Amount</dt><dd>0.4–0.6</dd><dt>Also</dt><dd>Hierarchy (Long), branches 0.25–0.35, Wall Lock</dd></dl>
+    </figcaption>
+  </figure>
+  <figure class="preset custom">
     <div class="ph">Your values</div>
     <figcaption>
       <h4>Custom</h4>
@@ -232,9 +240,14 @@ What matters is how the geometry is split, not how it looks:</p>
     </figcaption>
   </figure>
 </div>
-<div class="callout"><p><strong>Plants hanging on a wall</strong> (fronds falling from a pot or a ledge): preset
+<div class="callout"><p><strong>Plants hanging on a wall.</strong> Fronds falling from a pot or a ledge: preset
   <strong>Fern</strong>, mesh origin at the top where the fronds start, and <strong>Wall Lock</strong> on
-  (<a href="#settings">section 4</a>) so they never bend into the wall.</p></div>
+  (<a href="#settings">section 4</a>) so they never bend into the wall. Ivy and creepers (strands on the wall with
+  leaves along them): preset <strong>Ivy</strong>. Each strand bends from the point closest to the wall and its leaves
+  follow it; set <strong>Wall Away Direction</strong>.</p>
+  <p>When a bake turns Wall Lock on, the material instance also gets starting values for long, heavy hanging plants:
+  <strong>MaxBendAngle</strong> 45, <strong>RootBend</strong> 0.6, <strong>Jiggle</strong> 1,
+  <strong>ResponseTime</strong> 0.3. Re-bakes keep your own values.</p></div>
 
 <!-- 4 -->
 <h2 id="settings"><span class="num">4</span>Settings reference</h2>
@@ -247,7 +260,8 @@ What matters is how the geometry is split, not how it looks:</p>
     <tr><td>Element Split</td><td>How the mesh is cut into elements: Connected (default), UV Islands, Material Slots or PolyGroups. See <a href="#welded">section 5</a>.</td></tr>
     <tr><td>Root Mode</td><td><strong>Lowest</strong>: each element bends around its lowest points (grows from the ground).
       <strong>Origin</strong>: around the points closest to the mesh origin (leaves radiating from the plant centre).
-      <strong>Float</strong>: around the pad centre (floating pads tilt, sink and bob).</td></tr>
+      <strong>Float</strong>: around the pad centre (floating pads tilt, sink and bob).
+      <strong>Wall</strong>: around the points closest to the wall, along <strong>Wall Away Direction</strong> (ivy strands).</td></tr>
     <tr><td>Bend Amount Min / Max</td><td>How far each element can bend, as a fraction of the material's <strong>Max Bend
       Angle</strong> (1 = the full angle). Each element gets a random value in the range, so neighbours do not move in
       lockstep. Low values = stiff.</td></tr>
@@ -282,7 +296,7 @@ What matters is how the geometry is split, not how it looks:</p>
       sideways along the ground instead.</td></tr>
     <tr><td>Wall Lock</td><td>For plants hanging on a wall: elements bend sideways along the wall or away from it, never
       into it.</td></tr>
-    <tr><td>Wall Away Direction</td><td>The mesh's <strong>local</strong> axis that points from the wall toward the open side
+    <tr><td>Wall Away Direction</td><td>Used by Wall Lock and the Wall root mode. The mesh's <strong>local</strong> axis that points from the wall toward the open side
       (where characters walk). Wall behind the mesh's +Y: <code>(0, -1, 0)</code>; behind -Y: <code>(0, 1, 0)</code>;
       behind +X: <code>(-1, 0, 0)</code>; behind -X: <code>(1, 0, 0)</code>. To see a mesh's axes, select a placed copy
       and switch the gizmo to <span class="ui">Local</span> (<kbd>Ctrl</kbd> + <kbd>`</kbd>). Rotating the actor needs no
@@ -376,10 +390,11 @@ MF_IF_Interaction ▸ WorldPositionOffset ─────┘</code></pre>
 <div class="table-wrap"><table>
   <thead><tr><th>Instance parameter</th><th>Meaning</th></tr></thead>
   <tbody>
-    <tr><td>MaxBendAngle</td><td>The largest bend; each element uses its baked Bend Amount fraction of it.</td></tr>
+    <tr><td>MaxBendAngle</td><td>The largest bend; each element uses its baked Bend Amount fraction of it. This is the plant's strength: lower it for a plant that should react less.</td></tr>
     <tr><td>RecoveryTime</td><td>How long plants take to stand back up.</td></tr>
     <tr><td>Jiggle</td><td>Springy overshoot while recovering.</td></tr>
     <tr><td>RootBend</td><td>Extra rigid hinge at the root, on top of the curved bend.</td></tr>
+    <tr><td>ResponseTime</td><td>Inertia, in seconds: the bend builds up over this time instead of following the character instantly. 0 = instant (grass); about 0.3 for hanging ferns and ivy.</td></tr>
     <tr><td>Hierarchical · GroundClamp · WallLock · Floating</td><td>Switches for the matching modes. The bake sets them.</td></tr>
     <tr><td>WallAwayDirection</td><td>Wall Lock's direction, in the mesh's local axes (see <a href="#settings">section 4</a>). The bake sets it.</td></tr>
     <tr><td>ParentData</td><td>Texture of the branches, for hierarchical meshes. The bake sets it.</td></tr>
@@ -406,6 +421,7 @@ MF_IF_Interaction ▸ WorldPositionOffset ─────┘</code></pre>
     <tr><td>Paused</td><td>off</td><td>The source bends nothing new; its trail keeps recovering. Turn it on and off from gameplay, for attack windows. Once the trail has recovered, a paused source takes no list entries and stops ticking.</td></tr>
     <tr><td>Impulse Wave Speed</td><td>0</td><td>Shock wave of <em>Impulse</em>, in cm/s: plants bend when the front reaches them, so the push spreads outward as a ring. 0 = all at once. 600 to 1000 for explosions.</td></tr>
     <tr><td>Track Component</td><td>None</td><td>A component to follow instead of the feet: a weapon blade, a hand. None follows the bottom of the owner's collision.</td></tr>
+    <tr><td>Reach Height</td><td>-1 (auto)</td><td>How far above its contact point the source reaches, in cm. Plant elements whose lowest point is higher are not bent, such as ivy above a character's head. Auto uses the height of the owner's collision (a character's capsule), or 0 with a Track Component, where only the radius counts.</td></tr>
     <tr><td>Advanced → Manager Class</td><td>Ignite Foliage Manager</td><td>Class spawned when the level has no manager, for example a subclass with your quality settings.</td></tr>
   </tbody>
 </table></div>
